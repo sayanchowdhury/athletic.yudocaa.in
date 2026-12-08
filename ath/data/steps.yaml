@@ -1,0 +1,4 @@
+# data/steps.yaml
+# Daily steps, entered by hand. One line per day: "YYYY-MM-DD": steps
+# Example:
+# "2026-10-16": 8450

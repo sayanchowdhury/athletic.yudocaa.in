@@ -49,6 +49,11 @@
 .tk .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--grey-5)}
 .tk .legend i.run{background:var(--teal)}
 .tk .legend i.str{background:var(--amber)}
+.tk .steps .srow{display:grid;grid-template-columns:96px 1fr 64px;gap:12px;align-items:center;padding:6px 0;font-size:14px}
+.tk .steps .sd{font-family:var(--font-mono);font-size:12px;color:var(--grey-6)}
+.tk .steps .sb{background:var(--grey-2);border-radius:var(--radius);height:10px;overflow:hidden}
+.tk .steps .sb i{display:block;height:100%;background:var(--teal)}
+.tk .steps .sn{font-family:var(--font-mono);text-align:right;color:var(--white)}
 .tk .muted{color:var(--grey-6)}
 @media(max-width:480px){
   .tk .week7{grid-template-columns:1fr}
@@ -103,6 +108,7 @@
     <button class="filter-btn" data-tab="rules">Rules</button>
     <button class="filter-btn" data-tab="strength">Strength</button>
     <button class="filter-btn" data-tab="activities">Activities</button>
+    <button class="filter-btn" data-tab="steps">Steps</button>
     <button class="filter-btn" data-tab="baseline">Baseline</button>
   </div>
 
@@ -168,6 +174,27 @@
     {{ end }}
   </div>
 
+  <!-- STEPS -->
+  <div class="panel" id="tab-steps" hidden>
+    {{ $steps := hugo.Data.steps | default dict }}
+    {{ if $steps }}
+    {{ $days := slice }}{{ range $k, $v := $steps }}{{ $days = $days | append (dict "date" $k "steps" $v) }}{{ end }}
+    {{ $days = sort $days "date" "desc" }}
+    {{ $recent := first 14 $days }}
+    {{ $max := 1 }}{{ range $recent }}{{ if gt .steps $max }}{{ $max = .steps }}{{ end }}{{ end }}
+    {{ $wk := first 7 $days }}
+    {{ $sum := 0 }}{{ range $wk }}{{ $sum = add $sum .steps }}{{ end }}
+    <p class="muted">Last {{ len $wk }} logged days average {{ div $sum (len $wk) | lang.FormatNumber 0 }} steps.</p>
+    <div class="card"><div class="card-body steps">
+      {{ range $recent }}
+      <div class="srow"><span class="sd">{{ (time.AsTime .date).Format "Mon 2 Jan" }}</span><span class="sb"><i style="width:{{ div (mul .steps 100) $max }}%"></i></span><span class="sn">{{ lang.FormatNumber 0 .steps }}</span></div>
+      {{ end }}
+    </div></div>
+    {{ else }}
+    <p class="muted">No steps logged yet. Add a line per day to <code>ath/data/steps.yaml</code>.</p>
+    {{ end }}
+  </div>
+
   <!-- BASELINE -->
   <div class="panel" id="tab-baseline" hidden>
     <p class="muted">Day one, {{ $d.baseline.date }}. Source: {{ $d.baseline.source }}.</p>
@@ -220,7 +247,7 @@ else if(rows.length){label='Starts '+rows[0].dataset.start.slice(5)}
 document.getElementById('stWeek').textContent=label;
 
 // Done tracking (per week, per viewer)
-var K='tenk-plan-done-v2',done={};
+var K='tenk-plan-done-v3',done={};
 try{done=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 var boxes=$('input[data-id]');
 function apply(){

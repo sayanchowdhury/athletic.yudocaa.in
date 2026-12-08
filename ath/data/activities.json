@@ -14,5 +14,21 @@
     "type": "run",
     "distance_km": 1.51,
     "moving_time": "14:19"
+  },
+  {
+    "id": "24721108224_ACTIVITY",
+    "date": "2026-10-14",
+    "start": "17:37",
+    "type": "run",
+    "distance_km": 3.6,
+    "moving_time": "33:29"
+  },
+  {
+    "id": "24733689914_ACTIVITY",
+    "date": "2026-10-15",
+    "start": "18:17",
+    "type": "walk",
+    "distance_km": 5.09,
+    "moving_time": "53:17"
   }
 ]

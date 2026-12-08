@@ -1,23 +1,19 @@
 # data/plan10k.yaml
 # Single source for the 10K plan page. Edit here, not in the layout.
-# Weeks start on Mondays (week 0 starts Wed 14 Oct). `tag` is event, test or race.
+# Weeks start on Mondays (week 0 starts Wed 9 Dec). `tag` is event, test or race.
+# Restarted from scratch on 9 Dec 2026 after the October start lapsed.
 
 race_date: "2027-02-07"
-start_date: "2026-10-14"
+start_date: "2026-12-09"
 
 goals:
-  - title: "Milestone 1: untimed 10K"
-    when: "Mid-December 2026 (date to be confirmed)"
-    lines:
-      - "Finish comfortably, with walk breaks."
-      - "Pace does not matter."
-  - title: "Milestone 2: timed 10K"
+  - title: "Race: 10K, finish it"
     when: "Sun 7 Feb 2027"
     lines:
-      - "Floor: under 75 min (7:30/km)"
-      - "Target: about 68 min (6:48/km)"
-      - "Stretch: 60 min (6:00/km)"
-    note: "Re-set after the week 13 5K test. Goal 10K time is about 2.1 x that 5K time."
+      - "Run/walk the whole way at 8 min run / 1 min walk."
+      - "Expected: about 75 to 85 min. Pace does not matter."
+      - "Stretch: run the last 2 km without walking."
+    note: "Restarted from zero on 9 Dec. Time goals wait for the next race."
 
 baseline:
   date: "13 Oct 2026"
@@ -40,31 +36,19 @@ baseline:
   lesson: "Too hard for a first day. Run easy, use walk breaks, and do not walk 3 km before a run."
 
 phases:
-  - name: "Phase 1"
-    title: "Untimed 10K"
-    blurb: "3 days a week, never back-to-back. Two short runs and one long session."
+  - name: "Restart"
+    title: "From zero to 10K"
+    blurb: "3 runs a week (Tue, Thu, Sun long), never back-to-back. Run slowly enough to talk the whole time."
     weeks:
-      - {n: 0,  start: "2026-10-14", short: "2 x 20 min of 1 min run / 2 min walk", long: "None"}
-      - {n: 1,  start: "2026-10-19", short: "25 min of 1/2", long: "30 min of 1/2"}
-      - {n: 2,  start: "2026-10-26", short: "25 to 30 min of 2/1", long: "35 min of 2/1"}
-      - {n: 3,  start: "2026-11-02", short: "30 min of 3/1", long: "4 km of 3/1"}
-      - {n: 4,  start: "2026-11-09", short: "Down week: repeat wk 2", long: "4 km"}
-      - {n: 5,  start: "2026-11-16", short: "30 min of 5/1", long: "5.5 km of 5/1"}
-      - {n: 6,  start: "2026-11-23", short: "30 min of 8/1", long: "6.5 km"}
-      - {n: 7,  start: "2026-11-30", short: "30 min of 8/1", long: "8 km (peak long session)"}
-      - {n: 8,  start: "2026-12-07", short: "2 easy 20 min runs", long: "Event, around 13 Dec", tag: event}
-  - name: "Phase 2"
-    title: "Timed 10K"
-    blurb: "Continuous running. One harder session a week at most."
-    weeks:
-      - {n: 9,  start: "2026-12-14", short: "Recovery: 3 easy runs of 25 to 30 min", long: "5 km"}
-      - {n: 10, start: "2026-12-21", short: "Easy continuous 35 min", long: "7 km"}
-      - {n: 11, start: "2026-12-28", short: "Easy 35 to 40 min + 4 x 20 s strides", long: "8 km"}
-      - {n: 12, start: "2027-01-04", short: "2 x 8 min steady", long: "9 km"}
-      - {n: 13, start: "2027-01-11", short: "5 km at hard but even effort", long: "6 km easy", tag: test, label: "5K test"}
-      - {n: 14, start: "2027-01-18", short: "3 x 8 min steady", long: "10 km easy"}
-      - {n: 15, start: "2027-01-25", short: "2 x 10 min at goal 10K pace", long: "8 km"}
-      - {n: 16, start: "2027-02-01", short: "2 short easy runs with 4 strides", long: "Race Sat/Sun 7 Feb", tag: race}
+      - {n: 0, start: "2026-12-09", short: "Thu: 20 min of 1/2", long: "20 min of 1/2"}
+      - {n: 1, start: "2026-12-14", short: "25 min of 1/2", long: "30 min of 1/2"}
+      - {n: 2, start: "2026-12-21", short: "30 min of 2/1", long: "35 min of 2/1"}
+      - {n: 3, start: "2026-12-28", short: "30 min of 3/1", long: "4 km of 3/1"}
+      - {n: 4, start: "2027-01-04", short: "30 min of 5/1", long: "5 km of 5/1"}
+      - {n: 5, start: "2027-01-11", short: "Down week: 30 min of 3/1", long: "4 km of 3/1"}
+      - {n: 6, start: "2027-01-18", short: "35 min of 8/1", long: "6.5 km of 8/1"}
+      - {n: 7, start: "2027-01-25", short: "35 min of 8/1", long: "8 km of 8/1 (peak)"}
+      - {n: 8, start: "2027-02-01", short: "2 easy runs of 20 min", long: "Race: 10K at 8/1", tag: race}
 
 rules:
   - title: "Easy is easy"
@@ -86,37 +70,48 @@ warmup:
   note: "Skip long static stretches before running."
 
 strength:
-  intro: "2 sessions a week at the gym, alternating A and B, 40 to 50 min."
+  intro: "From 28 Dec: 3 full-body sessions a week (Mon A, Wed B, Fri C), 45 to 60 min. Full program: /fitness/2026/strength-restart-program-dec-2026-to-feb-2027/"
   rules:
-    - "Weeks 1 and 2: start light and stop with 2 to 3 reps in reserve."
-    - "Heavy leg days at least 48 hours before the long run."
-    - "Last 2 weeks before each race: drop to 1 light session."
+    - "Stop every set with 1 to 2 reps left (RPE 8). No sets to failure, no singles."
+    - "Hit the top of the rep range on every set, then add the smallest increment and drop back to the bottom."
+    - "Weeks 0 to 2 (to 27 Dec): Sessions A and B only, 2 sets at start weights, RPE 6 to 7. Session C starts 28 Dec."
+    - "No heavy legs the day before a long run or race. Hold leg weights from 18 Jan."
+    - "Race week (1 Feb): Mon A and Wed B only, 2 sets, no heavy legs after Monday."
+    - "Dumbbell weights are per hand. Note anything that hurts."
   sessions:
     - name: "Session A"
-      focus: "Lower + core"
+      focus: "Monday"
       rows:
-        - ["Goblet squat or leg press", "3 x 8 to 12"]
-        - ["Dumbbell Romanian deadlift", "3 x 8 to 10"]
-        - ["Walking lunge or split squat", "3 x 8/leg"]
-        - ["Hip thrust or glute bridge", "3 x 10"]
-        - ["Calf raise", "3 x 12 to 15"]
-        - ["Cable crunch or plank", ""]
-        - ["Dead bug", "3 x 8/side"]
+        - ["Sumo squat (barbell) or goblet squat", "3 x 8 to 10 · 30 kg"]
+        - ["Bench press (barbell)", "3 x 8 to 10 · 25 kg"]
+        - ["Lat pulldown", "3 x 10 to 12 · 55 kg"]
+        - ["Romanian deadlift (dumbbell)", "2 x 10 · 10 kg/hand"]
+        - ["Incline push-up (hands on bench)", "2 x 8 to 12"]
+        - ["Dead bug", "2 x 10/side"]
     - name: "Session B"
-      focus: "Upper + core"
+      focus: "Wednesday"
       rows:
-        - ["Chest press", "3 x 8 to 10"]
-        - ["Lat pulldown or assisted pull-up", "3 x 8 to 10"]
-        - ["Seated cable row", "3 x 10"]
-        - ["Dumbbell shoulder press", "3 x 8 to 10"]
-        - ["Single-leg Romanian deadlift", "2 x 8/leg"]
-        - ["Pallof press or side plank", ""]
-        - ["Bird dog", ""]
+        - ["Hip thrust (barbell)", "3 x 8 to 12 · 40 kg"]
+        - ["Incline DB press", "3 x 8 to 10 · 7.5 kg/hand"]
+        - ["Seated cable row (V grip)", "3 x 10 to 12 · 40 kg"]
+        - ["Negative pull-up (5 s lowering)", "3 x 3 to 5"]
+        - ["Face pull", "2 x 12 to 15 · 25 kg"]
+        - ["Lying leg raise", "2 x 10 to 15"]
+    - name: "Session C"
+      focus: "Friday"
+      rows:
+        - ["Bulgarian split squat", "2 x 8/leg · BW, then 5 kg/hand"]
+        - ["DB shoulder press", "3 x 8 to 10 · 7.5 kg/hand"]
+        - ["One-arm DB row", "3 x 10/side · 12.5 kg"]
+        - ["Seated leg curl", "2 x 10 to 12 · 21 kg"]
+        - ["Hammer curl + rope overhead triceps ext.", "2 x 12 each"]
+        - ["Dead hang", "3 x max (aim 30 s)"]
+        - ["Side plank", "2 x 30 s/side"]
   week:
-    - ["Mon", "Run", "run"]
-    - ["Tue", "Session A", "str"]
-    - ["Wed", "Rest or walk", "rest"]
+    - ["Mon", "Session A", "str"]
+    - ["Tue", "Easy run", "run"]
+    - ["Wed", "Session B", "str"]
     - ["Thu", "Run", "run"]
-    - ["Fri", "Session B", "str"]
-    - ["Sat", "Long run", "run"]
-    - ["Sun", "Rest", "rest"]
+    - ["Fri", "Session C (B until 27 Dec)", "str"]
+    - ["Sat", "Rest", "rest"]
+    - ["Sun", "Long run", "run"]
