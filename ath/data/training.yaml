@@ -1,0 +1,289 @@
+# data/training.yaml
+# Single source for /plan/goals/ and /plan/exercise/. Edit here, not in the layouts.
+# Plan runs 9 Dec 2026 to 7 Feb 2027. Weeks start on Mondays; week 1 starts Wed 9 Dec.
+# Dumbbell weights are per hand. All weights in kg. No em-dashes in copy.
+
+start_date: "2026-12-09"
+race_date: "2027-02-07"
+
+# ---------------------------------------------------------------- GOALS
+goals:
+  race:
+    title: "Finish the 10K"
+    when: "Sun 7 Feb 2027"
+    lines:
+      - "Run/walk the whole way at 8 min run / 1 min walk."
+      - "Expected: about 75 to 85 min. Pace does not matter."
+      - "Stretch: run the last 2 km without walking."
+    note: "Restarted from zero on 9 Dec. Time goals wait for the next race."
+  strength:
+    title: "Rebuild strength"
+    text: "After about 8 months mostly off, I'm restarting at about 70% of my old bests and working back to them."
+  body:
+    title: "Body recomposition"
+    text: "Lose fat and keep muscle while I train for the race and climb."
+  # Bigger goals after the 10K. No dates yet.
+  next:
+    - {name: "Hyrox", text: "8 x 1 km runs with a station after each: ski erg, sled push, sled pull, burpee broad jumps, rowing, farmer's carry, sandbag lunges and wall balls. The closest fit to what I'm building now: running plus full-body strength."}
+    - {name: "High-altitude treks", text: "Long days climbing with a pack. Easy stair master sessions now, with a light pack later, build exactly this."}
+    - {name: "Ironman", text: "3.8 km swim, 180 km bike, 42.2 km run. A multi-year goal: it needs swimming and cycling, and a shorter triathlon first."}
+  lifts:
+    - {name: "Lat pulldown", restart: "55 kg x 10 to 12", best: "75 kg x 10, 80 kg x 5"}
+    - {name: "Seated cable row", restart: "40 kg", best: "50 kg x 10"}
+    - {name: "Hip thrust (barbell)", restart: "40 kg", best: "55 kg x 10"}
+    - {name: "Sumo squat (barbell)", restart: "30 kg", best: "40 kg x 10"}
+    - {name: "Bench press (barbell)", restart: "25 kg", best: "35 kg x 10"}
+    - {name: "DB shoulder press", restart: "7.5 kg/hand", best: "10 kg/hand x 10"}
+    - {name: "Incline DB press", restart: "7.5 kg/hand", best: "10 kg/hand x 10"}
+    - {name: "Seated leg curl", restart: "21 kg", best: "27 kg x 12"}
+    - {name: "Face pull", restart: "25 kg", best: "30 kg x 15"}
+    - {name: "Hammer curl", restart: "5 to 7.5 kg/hand", best: "7.5 kg/hand x 12"}
+  skills:
+    - {name: "Push-ups", now: "5 strict", target: "3 x 8 strict on the floor", path: "Knee push-ups first. At 3 x 12, I move to full push-ups."}
+    - {name: "Pull-ups", now: "Negatives only", target: "Band-assisted pull-ups", path: "At 3 x 5 slow negatives, I move to the band."}
+    - {name: "Dead hang", now: "Building to 30 s", target: "45 s", path: "Grip for bouldering."}
+
+# ---------------------------------------------------------------- PHASES
+# sets: overrides every exercise's set count. skip: sessions not done. hold_legs: leg
+# weights stay the same. light_legs_after_mon: leg lifts after Monday go light.
+# A week can also set `sets` (down week): 2 sets of everything, same weights.
+phases:
+  - {key: reentry, name: "Re-entry", weeks: "1 to 2", start: "2026-12-09", end: "2026-12-20", sets: 2, effort: "RPE 6 to 7", text: "2 sets of each exercise at RPE 6 to 7, at start weights."}
+  - {key: build, name: "Build", weeks: "3 to 6", start: "2026-12-21", end: "2027-01-17", effort: "RPE 8", text: "Full sets, progressing every session. Week 6 is a down week: 2 sets, same weights."}
+  - {key: hold, name: "Build upper, hold legs", weeks: "7 to 8", start: "2027-01-18", end: "2027-01-31", effort: "RPE 8", hold_legs: true, text: "Leg weights stay the same while my running peaks."}
+  - {key: race, name: "Race week", weeks: "9", start: "2027-02-01", end: "2027-02-07", sets: 2, effort: "RPE 7", skip: ["C"], light_legs_after_mon: true, text: "Mon A and Wed B only, 2 sets each, no heavy legs after Monday."}
+  - {key: after, name: "Reassess", weeks: "", start: "2027-02-08", end: "", effort: "RPE 8", text: "After 9 Feb: possibly 4 days (upper/lower) or more climbing-specific pulling, and pick the next big goal."}
+
+# ---------------------------------------------------------------- RUN WEEKS
+# short = Tue and Thu, long = Sun. 1/2 means 1 min run, 2 min walk, repeated.
+weeks:
+  - {n: 1, start: "2026-12-09", short: "20 min of 1/2 (Thu only)", long: "20 min of 1/2"}
+  - {n: 2, start: "2026-12-14", short: "25 min of 1/2", long: "30 min of 1/2"}
+  - {n: 3, start: "2026-12-21", short: "30 min of 2/1", long: "35 min of 2/1"}
+  - {n: 4, start: "2026-12-28", short: "30 min of 3/1", long: "4 km of 3/1"}
+  - {n: 5, start: "2027-01-04", short: "30 min of 5/1", long: "5 km of 5/1"}
+  - {n: 6, start: "2027-01-11", short: "30 min of 3/1", long: "4 km of 3/1", tag: "Down week", sets: 2}
+  - {n: 7, start: "2027-01-18", short: "30 min of 6/1", long: "5.5 km of 6/1"}
+  - {n: 8, start: "2027-01-25", short: "30 min of 8/1", long: "7 km of 8/1", tag: "Peak"}
+  - {n: 9, start: "2027-02-01", short: "Easy 20 min", long: "Race: 10K at 8/1, or 5/1 if needed", tag: "Race"}
+
+# ---------------------------------------------------------------- WEEK
+# type: lift, run or rest. run: short or long.
+week:
+  - {key: mon, label: "Mon", name: "Monday",    type: lift, session: A}
+  - {key: tue, label: "Tue", name: "Tuesday",   type: run,  run: short}
+  - {key: wed, label: "Wed", name: "Wednesday", type: lift, session: B}
+  - {key: thu, label: "Thu", name: "Thursday",  type: run,  run: short}
+  - {key: fri, label: "Fri", name: "Friday",    type: lift, session: C}
+  - {key: sat, label: "Sat", name: "Saturday",  type: rest}
+  - {key: sun, label: "Sun", name: "Sunday",    type: run,  run: long}
+
+# ---------------------------------------------------------------- SESSIONS
+# Rest: 2 min on the first two lifts, 60 to 90 s on the rest (the layout sets this).
+# legs: true marks lifts that hold weight from 18 Jan and go light in race week.
+sessions:
+  A:
+    name: "Session A"
+    focus: "Squat, bench, pulldown"
+    exercises:
+      - {id: a1, name: "Sumo squat or goblet squat", sets: 3, reps: "8 to 10", weight: "30 kg", legs: true, cue: "Instead of back squats, which hurt my knee and shifted my hip."}
+      - {id: a2, name: "Bench press (barbell)", sets: 3, reps: "8 to 10", weight: "25 kg"}
+      - {id: a3, name: "Lat pulldown", sets: 3, reps: "10 to 12", weight: "55 kg"}
+      - {id: a4, name: "DB Romanian deadlift", sets: 2, reps: "10", weight: "10 kg/hand", legs: true}
+      - {id: a5, name: "Knee push-up", sets: 2, reps: "8 to 12", weight: "Bodyweight", cue: "Straight line from knees to head. At 3 x 12, I move to full push-ups."}
+      - {id: a7, name: "Standing calf raise", sets: 3, reps: "12 to 15", weight: "Bodyweight, then hold a DB", legs: true, cue: "Straight knee, 3 s down, pause at the bottom. For the Achilles and calves."}
+      - {id: a6, name: "Dead bug", sets: 2, reps: "10/side", weight: "Bodyweight"}
+  B:
+    name: "Session B"
+    focus: "Hip thrust, press, row, pull-up"
+    exercises:
+      - {id: b1, name: "Hip thrust (barbell)", sets: 3, reps: "8 to 12", weight: "40 kg", legs: true}
+      - {id: b2, name: "Incline DB press", sets: 3, reps: "8 to 10", weight: "7.5 kg/hand"}
+      - {id: b3, name: "Seated cable row (V grip)", sets: 3, reps: "10 to 12", weight: "40 kg"}
+      - {id: b4, name: "Negative pull-up", sets: 3, reps: "3 to 5", weight: "Bodyweight", cue: "3 s on the way down in weeks 1 and 2, then 5 s. At 3 x 5, I move to band-assisted."}
+      - {id: b7, name: "Bench dip", sets: 2, reps: "8 to 12", weight: "Bodyweight", cue: "Knees bent, feet on the floor. Upper arms no lower than level with the floor. I stop at the first twinge in my elbow. If the front of my shoulder complains, I switch to assisted parallel-bar dips."}
+      - {id: b5, name: "Face pull", sets: 2, reps: "12 to 15", weight: "25 kg"}
+      - {id: b6, name: "Lying leg raise", sets: 2, reps: "10 to 15", weight: "Bodyweight", cue: "Instead of crunches, which pinch below my chest."}
+  C:
+    name: "Session C"
+    focus: "Split squat, press, row, grip"
+    exercises:
+      - {id: c1, name: "Bulgarian split squat", sets: 2, reps: "8/leg", weight: "BW in week 1, then 5 kg/hand", legs: true}
+      - {id: c2, name: "DB shoulder press", sets: 3, reps: "8 to 10", weight: "7.5 kg/hand"}
+      - {id: c3, name: "One-arm DB row", sets: 3, reps: "10/side", weight: "12.5 kg (one DB)"}
+      - {id: c4, name: "Seated leg curl", sets: 2, reps: "10 to 12", weight: "21 kg", legs: true}
+      - {id: c9, name: "Seated calf raise", sets: 3, reps: "12 to 15", weight: "Light: RPE 7 in week 1", legs: true, cue: "Bent knee works the soleus, the calf muscle running loads most. 3 s down."}
+      - {id: c5, name: "Hammer curl", sets: 2, reps: "12", weight: "5 to 7.5 kg/hand"}
+      - {id: c6, name: "Rope overhead triceps extension", sets: 2, reps: "12", weight: "Light", cue: "Instead of pushdowns, which hurt my elbow."}
+      - {id: c7, name: "Dead hang", sets: 3, reps: "Max, aim 30 s", weight: "Bodyweight", cue: "Building toward 45 s."}
+      - {id: c8, name: "Side plank", sets: 2, reps: "30 s/side", weight: "Bodyweight"}
+
+# ---------------------------------------------------------------- MOBILITY
+# Short and paired: a daily hips anchor, a dynamic warm-up before each session,
+# static holds only after it, and one longer session on Saturday.
+mobility:
+  daily:
+    name: "Daily hips"
+    time: "10 min"
+    when: "Any time, best in the morning. Skip on Saturday: the long session covers it."
+    moves:
+      - {name: "Hip CARs", dose: "5/leg", cue: "Slowest full circle I can control."}
+      - {name: "90/90 hip switch", dose: "6/side", cue: "Slow transitions, tall torso."}
+      - {name: "Deep squat hold", dose: "3 x 30 s", cue: "Only as deep as is pain-free. Hold a post if needed."}
+      - {name: "Half-kneeling hip flexor stretch", dose: "45 s/side", cue: "Pad under the knee. Tuck the pelvis, squeeze the glute."}
+
+  warmup:
+    A:
+      time: "6 min"
+      moves:
+        - {name: "Jump rope or rower", dose: "3 min", cue: "Easy pace, just get warm."}
+        - {name: "Ankle rocks", dose: "10/side", cue: "Knee over toes, heel down. Helps squat depth and my knee."}
+        - {name: "Cossack squat", dose: "6/side", cue: "Sit into the bent leg, chest up."}
+        - {name: "Wall slides", dose: "10", cue: "Arms keep contact with the wall."}
+        - {name: "Light squat sets", dose: "1 to 2 sets", cue: "Empty bar x 8, then about 70% x 3. Never to fatigue."}
+    B:
+      time: "6 min"
+      moves:
+        - {name: "Jump rope or rower", dose: "3 min", cue: "Easy pace, just get warm."}
+        - {name: "Glute bridge", dose: "12", cue: "Pause 1 s at the top."}
+        - {name: "Band pull-apart", dose: "15", cue: "Straight arms, pull to the chest."}
+        - {name: "Shoulder CARs", dose: "5/arm", cue: "Slow and controlled."}
+        - {name: "Light hip thrust sets", dose: "1 to 2 sets", cue: "Bar only x 10, then about half weight x 6."}
+    C:
+      time: "6 min"
+      moves:
+        - {name: "Jump rope or rower", dose: "3 min", cue: "Easy pace, just get warm."}
+        - {name: "Leg swings", dose: "10/leg each way", cue: "Hold the wall, don't force range."}
+        - {name: "Thread the needle", dose: "8/side", cue: "On all fours, reach under and rotate."}
+        - {name: "Wall slides", dose: "10", cue: "Arms keep contact with the wall."}
+        - {name: "Light split squats", dose: "1 set", cue: "Bodyweight x 5/leg."}
+    run:
+      time: "8 to 10 min"
+      moves:
+        - {name: "Brisk walk", dose: "5 min", cue: "Not a 3 km walk before a run."}
+        - {name: "Leg swings", dose: "10/leg each way", cue: "Front to back, then side to side."}
+        - {name: "Bodyweight squats", dose: "10", cue: "Slow."}
+        - {name: "Calf raises", dose: "15", cue: "Full range."}
+        - {name: "Walking lunges", dose: "6/leg", cue: "Tall torso."}
+        - {name: "Marching", dose: "30 s", cue: "Drive the knees."}
+        - {name: "Glute bridge", dose: "10", cue: "Pause at the top."}
+
+  cooldown:
+    A:
+      time: "5 min"
+      moves:
+        - {name: "Pigeon", dose: "45 s/side", cue: "Hips square, breathe out into it."}
+        - {name: "Kneeling lunge stretch", dose: "45 s/side", cue: "Drive the hips forward, stay tall."}
+        - {name: "Open books", dose: "8/side", cue: "Knees stacked, rotate the top arm open."}
+        - {name: "Child's pose", dose: "45 s", cue: "Sit back on the heels, arms long."}
+    B:
+      time: "5 min"
+      moves:
+        - {name: "Supine spinal twist", dose: "30 s/side", cue: "Bent knee across, arms wide."}
+        - {name: "Cross-body shoulder stretch", dose: "30 s/side", cue: "Hold at the elbow, not the wrist."}
+        - {name: "Doorway chest stretch", dose: "30 s/side", cue: "Elbow at shoulder height. Gentle."}
+        - {name: "Cat-cow", dose: "10", cue: "Slow, full range."}
+    C:
+      time: "5 min"
+      moves:
+        - {name: "Kneeling lunge stretch", dose: "45 s/side", cue: "Drive the hips forward, stay tall."}
+        - {name: "Standing quad stretch", dose: "30 s/side", cue: "Heel to glute, hips forward."}
+        - {name: "Thoracic rotations", dose: "10/side", cue: "Seated, hands behind head."}
+        - {name: "Wrist flexor and extensor stretch", dose: "20 s each way", cue: "After the hangs. Gentle pull."}
+    run:
+      time: "6 min"
+      moves:
+        - {name: "Easy walk", dose: "3 to 5 min", cue: "Let the heart rate come down."}
+        - {name: "Calf wall stretch", dose: "30 s/side", cue: "Straight back leg."}
+        - {name: "Soleus stretch", dose: "30 s/side", cue: "Same stretch, knee slightly bent."}
+        - {name: "Kneeling lunge stretch", dose: "45 s/side", cue: "Drive the hips forward, stay tall."}
+    long:
+      time: "8 min"
+      moves:
+        - {name: "Easy walk", dose: "5 min", cue: "Let the heart rate come down."}
+        - {name: "Calf wall stretch", dose: "30 s/side", cue: "Straight back leg."}
+        - {name: "Soleus stretch", dose: "30 s/side", cue: "Same stretch, knee slightly bent."}
+        - {name: "Standing quad stretch", dose: "30 s/side", cue: "Heel to glute, hips forward."}
+        - {name: "Pigeon", dose: "45 s/side", cue: "Hips square, breathe out into it."}
+        - {name: "Knee-to-chest", dose: "30 s", cue: "One knee, then both."}
+
+  saturday:
+    name: "Saturday mobility"
+    time: "25 to 30 min"
+    blocks:
+      - name: "Hips"
+        time: "10 min"
+        moves:
+          - {name: "Hip CARs", dose: "5/leg", cue: "Slowest full circle I can control."}
+          - {name: "90/90 hip switch", dose: "8/side", cue: "Slow transitions, tall torso."}
+          - {name: "Deep squat hold", dose: "3 x 30 s", cue: "Only as deep as is pain-free. Hold a post if needed."}
+          - {name: "Cossack squat", dose: "8/side", cue: "Sit into the bent leg, chest up."}
+          - {name: "Half-kneeling hip flexor stretch", dose: "60 s/side", cue: "Pad under the knee. Tuck the pelvis, squeeze the glute."}
+          - {name: "Side-lying hip abduction", dose: "2 x 12/side", cue: "Toes forward, lift from the hip. For the hip shift."}
+      - name: "Knees and ankles"
+        time: "6 min"
+        moves:
+          - {name: "Terminal knee extensions", dose: "2 x 15/leg", cue: "Light band behind the knee. For my knee."}
+          - {name: "Banded ankle mobilisation", dose: "15/side", cue: "Rock the knee forward over the toes."}
+          - {name: "Slow calf raises", dose: "2 x 10", cue: "2 s up, 3 s down."}
+      - name: "Upper back and shoulders"
+        time: "7 min"
+        moves:
+          - {name: "Foam roller extensions", dose: "60 s", cue: "Segment by segment up the upper back."}
+          - {name: "Open books", dose: "10/side", cue: "Knees stacked, rotate the top arm open."}
+          - {name: "Shoulder CARs", dose: "5/arm", cue: "Slow and controlled."}
+          - {name: "Band pull-apart", dose: "2 x 15", cue: "Straight arms, pull to the chest."}
+      - name: "Wrists and forearms"
+        time: "3 min"
+        moves:
+          - {name: "Wrist circles", dose: "10 each way", cue: "Slow."}
+          - {name: "Prayer and reverse prayer", dose: "20 s each", cue: "For climbing grip."}
+          - {name: "Neck chin tucks", dose: "10", cue: "Chin straight back, not down."}
+
+# ---------------------------------------------------------------- RULES
+rules:
+  lift:
+    - {title: "Effort", text: "RPE 8: I stop every set with 1 to 2 reps left. No sets to failure, no singles."}
+    - {title: "Progression", text: "When I hit the top of the rep range on every set, I add 2.5 kg (barbell or machine) or 1 to 2.5 kg/hand (dumbbell) and drop to the bottom of the range."}
+    - {title: "Rest", text: "2 min on the first two lifts, 60 to 90 s on the rest."}
+    - {title: "Legs and runs", text: "No heavy leg work the day before a long run or the race."}
+    - {title: "Pain swaps", text: "Sumo or goblet squats, not back squats. Rope overhead extensions, not pushdowns. No crunches."}
+    - {title: "Pain scale", text: "0 to 3 out of 10 is fine. 4 to 5 is OK only if it settles by the next morning. Above 5, or worse the next morning: I cut that exercise back. Elbow on dips: I stop at the first twinge."}
+    - {title: "Warm-up sets", text: "At most 2 light sets of the first lift, about 50% x 8 then 70% x 3. Logged as one warm-up line, not as a circuit."}
+    - {title: "Climbing", text: "Climbing goes on a lifting day, after the session or in place of Session C's pulling. Never as a seventh training day."}
+    - {title: "Hip shift check", text: "Once, in the first two weeks: knee-to-wall ankle test on each side, and a phone video of my squat from the front."}
+    - {title: "Logging", text: "Same session names every week, dumbbell weights per hand, and a note whenever something hurts."}
+  run:
+    - {title: "Easy is easy", text: "80% of my running passes the talk test. Talk test first, heart rate second."}
+    - {title: "Shorter steps", text: "Slightly shorter, quicker steps, about 5% more per minute than feels natural. It lowers the load on my knees."}
+    - {title: "Pain", text: "Same 0 to 10 scale as lifting. Anything above 5, or worse the next morning: an extra rest day and repeat the week."}
+    - {title: "Heart rate", text: "Garmin Zone 2 is about 115 to 134 bpm, but Garmin assumes max HR 191 and that may be wrong. In 29 to 31 C heat, up to about 140 to 145 bpm can still be easy."}
+    - {title: "Heat", text: "I run early morning or after dark and carry water."}
+    - {title: "Load", text: "I raise weekly time by at most about 10%. If I miss a week, I repeat the previous one."}
+    - {title: "Non-run days", text: "I walk 30 to 45 min at easy effort. Stair master at most twice a week, 20 to 30 min at a slow pace. Nothing harder than a walk on Saturday, before the long run."}
+  sideways:
+    - {title: "Only 2 sessions", text: "I do A and B, and fit the dead hangs and split squats into them."}
+    - {title: "Only 30 min", text: "I do the first three exercises."}
+    - {title: "Missed a week", text: "I repeat the last weights."}
+    - {title: "Short on sleep", text: "I do 2 lighter sets, or skip."}
+
+# ---------------------------------------------------------------- BASELINE
+baseline:
+  date: "13 Oct 2026"
+  source: "Garmin .FIT files"
+  blocks:
+    - title: "Walk"
+      stats:
+        - ["3.0 km", "distance"]
+        - ["29:22", "moving time"]
+        - ["9:47/km", "pace"]
+        - ["134 bpm", "avg HR (max 146)"]
+      text: "Heart rate rose from 116 to about 144 bpm at a flat pace. That is heat drift (29 to 31 C)."
+    - title: "Run/walk"
+      stats:
+        - ["1.51 km", "distance"]
+        - ["14:19", "time"]
+        - ["~400 m", "actual running"]
+        - ["158 bpm", "avg HR (max 168)"]
+      text: "Running pace averaged about 8:17/km (best 6:40/km). Walk breaks never recovered below about 142 bpm."
+  lesson: "Too hard for a first day. Run easy, use walk breaks, and do not walk 3 km before a run."

@@ -1,0 +1,269 @@
+{{ define "main" }}
+{{ $d := hugo.Data.training }}
+{{ $mob := $d.mobility }}
+<div class="tp">
+
+<div class="container-sm tp-head">
+  <a href="{{ "/plan/" | relURL }}" class="back-link">&larr; Plan</a>
+  <h1>Exercise</h1>
+  <p class="tp-phase" id="tpPhase">9 weeks, 9 Dec 2026 to 7 Feb 2027.</p>
+  <div class="tp-tools">
+    <button type="button" class="tp-tool" id="tpWake" aria-pressed="false" hidden>Keep screen on</button>
+    <button type="button" class="tp-tool" id="tpReset">Clear today's ticks</button>
+  </div>
+</div>
+
+<nav class="tp-days" aria-label="Day of the week">
+  <div class="container-sm tp-days-inner" role="tablist">
+    {{ range $d.week }}
+    <button type="button" class="tp-day-btn" role="tab" id="tab-{{ .key }}" aria-controls="day-{{ .key }}" aria-selected="false" data-day="{{ .key }}">
+      <b>{{ .label }}</b>
+      <span>{{ if eq .type "lift" }}{{ .session }}{{ else if eq .type "run" }}{{ if eq .run "long" }}Long{{ else }}Run{{ end }}{{ else }}Rest{{ end }}</span>
+    </button>
+    {{ end }}
+  </div>
+</nav>
+
+<div class="container-sm">
+  {{ range $d.week }}
+  {{ $day := . }}
+  <section class="tp-day" id="day-{{ .key }}" role="tabpanel" aria-labelledby="tab-{{ .key }}" data-day="{{ .key }}" data-type="{{ .type }}" data-session="{{ .session }}" data-run="{{ .run }}" hidden>
+
+    {{ if eq .type "lift" }}
+    {{ $s := index $d.sessions .session }}
+    <div class="tp-day-title"><h2>{{ $s.name }}</h2><span class="meta">{{ .name }} · 45 to 60 min</span></div>
+    <p class="muted" style="margin:4px 0 0">{{ $s.focus }}</p>
+    <p class="tp-note" data-note hidden></p>
+
+    {{ $w := index $mob.warmup .session }}
+    {{ partial "tp-block.html" (dict "name" "Warm-up" "time" $w.time "moves" $w.moves "open" true "note" "Dynamic only. Static holds wait until after the session.") }}
+
+    <div class="tp-block" data-main>
+      <div class="tp-block-head"><span class="tp-dot str"></span><span class="tp-block-name">Working sets</span><span class="tp-block-time" data-count></span></div>
+      <div class="tp-block-body">
+        {{ range $i, $e := $s.exercises }}
+        {{ $rest := cond (lt $i 2) 120 90 }}
+        <div class="tp-ex" data-id="{{ $day.key }}-{{ .id }}" data-sets="{{ .sets }}" data-reps="{{ .reps }}" data-rest="{{ $rest }}"{{ if .legs }} data-legs{{ end }}>
+          <div class="tp-ex-top">
+            <span class="tp-ex-name">{{ .name }}</span>
+            <span class="tp-ex-wt">{{ .weight }}</span>
+            <span class="tp-ex-dose"><span data-dose>{{ .sets }} x {{ .reps }}</span><span class="rest">rest {{ if eq $rest 120 }}2 min{{ else }}60 to 90 s{{ end }}</span><span data-flag></span></span>
+          </div>
+          {{ with .cue }}<p class="tp-ex-cue">{{ . }}</p>{{ end }}
+          <div class="tp-sets" data-sets-box></div>
+        </div>
+        {{ end }}
+      </div>
+    </div>
+
+    {{ $c := index $mob.cooldown .session }}
+    {{ partial "tp-block.html" (dict "name" "Cool-down" "time" $c.time "moves" $c.moves "open" false "note" "Static holds. Breathe out into each one.") }}
+
+    {{ else if eq .type "run" }}
+    {{ $long := eq .run "long" }}
+    <div class="tp-day-title"><h2>{{ if $long }}Long run{{ else }}Easy run{{ end }}</h2><span class="meta">{{ .name }}</span></div>
+    <p class="muted" style="margin:4px 0 0">Slow enough to talk the whole time.</p>
+    <p class="tp-note" data-note hidden></p>
+
+    {{ partial "tp-block.html" (dict "name" "Warm-up" "time" $mob.warmup.run.time "moves" $mob.warmup.run.moves "open" true "kind" "run" "note" "Skip long static stretches before running.") }}
+
+    <div class="tp-block" data-main>
+      <div class="tp-block-head"><span class="tp-dot run"></span><span class="tp-block-name">{{ if $long }}Long run{{ else }}Run{{ end }}</span><span class="tp-block-time" data-count></span></div>
+      <div class="tp-run-main">
+        <div class="big" data-run-text>{{ $w1 := index $d.weeks 0 }}{{ if $long }}{{ $w1.long }}{{ else }}{{ $w1.short }}{{ end }}</div>
+        <div class="sub" data-run-sub>1/2 means 1 min run, 2 min walk, repeated.</div>
+        <div class="tp-sets"><button type="button" class="tp-set" data-run-done aria-pressed="false">Done</button></div>
+      </div>
+    </div>
+
+    {{ $c := cond $long $mob.cooldown.long $mob.cooldown.run }}
+    {{ partial "tp-block.html" (dict "name" "Cool-down" "time" $c.time "moves" $c.moves "open" false "kind" "run") }}
+
+    {{ else }}
+    {{ $sat := $mob.saturday }}
+    <div class="tp-day-title"><h2>Rest day</h2><span class="meta">{{ .name }} · {{ $sat.time }} mobility</span></div>
+    <p class="muted" style="margin:4px 0 0">No lifting or running. An easy 30 to 45 min walk if I feel like it. Nothing heavy before tomorrow's long run. If I feel run down, I skip the mobility too.</p>
+    <p class="tp-note" data-note hidden></p>
+    {{ range $i, $b := $sat.blocks }}
+    {{ partial "tp-block.html" (dict "name" $b.name "time" $b.time "moves" $b.moves "open" (eq $i 0)) }}
+    {{ end }}
+    {{ end }}
+
+    {{ if ne .type "rest" }}
+    {{ partial "tp-block.html" (dict "name" $mob.daily.name "time" $mob.daily.time "moves" $mob.daily.moves "open" false "note" $mob.daily.when) }}
+    {{ end }}
+    {{ if eq .type "lift" }}<p class="tp-block-note">Not running today: a 30 to 45 min easy walk. Stair master instead at most twice a week, slow.</p>{{ end }}
+  </section>
+  {{ end }}
+
+  <div class="sec-label" style="margin-top:8px">Reference</div>
+  <details class="tp-block">
+    <summary><span class="tp-dot str"></span><span class="tp-block-name">Lifting rules</span></summary>
+    <div class="tp-block-body tp-rules">{{ range $d.rules.lift }}<div class="tp-rule"><h3>{{ .title }}</h3><p>{{ .text }}</p></div>{{ end }}</div>
+  </details>
+  <details class="tp-block">
+    <summary><span class="tp-dot run"></span><span class="tp-block-name">Running rules</span></summary>
+    <div class="tp-block-body tp-rules">{{ range $d.rules.run }}<div class="tp-rule"><h3>{{ .title }}</h3><p>{{ .text }}</p></div>{{ end }}</div>
+  </details>
+  <details class="tp-block">
+    <summary><span class="tp-dot"></span><span class="tp-block-name">If a week goes sideways</span></summary>
+    <div class="tp-block-body tp-rules">{{ range $d.rules.sideways }}<div class="tp-rule"><h3>{{ .title }}</h3><p>{{ .text }}</p></div>{{ end }}</div>
+  </details>
+  <p class="muted" style="margin:24px 0 120px">Targets, the full timeline and progress are on <a class="inline" href="{{ "/plan/goals/" | relURL }}">Goals</a>.</p>
+</div>
+
+<div class="tp-timer" id="tpTimer" aria-hidden="true">
+  <div class="tp-timer-bar" id="tpTimerBar"></div>
+  <div class="tp-timer-inner">
+    <div>
+      <div class="tp-timer-lbl" id="tpTimerLbl">Rest</div>
+      <div class="tp-timer-val" id="tpTimerVal">0:00</div>
+    </div>
+    <span style="flex:1"></span>
+    <button type="button" class="tp-tool" id="tpTimerAdd">+15 s</button>
+    <button type="button" class="tp-tool" id="tpTimerStop">Stop</button>
+  </div>
+  <div class="sr-only" id="tpTimerLive" aria-live="assertive" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></div>
+</div>
+
+</div>
+<script type="application/json" id="tpData">{{ dict "phases" $d.phases "weeks" $d.weeks "week" $d.week | jsonify | safeJS }}</script>
+{{ end }}
+
+{{ define "scripts" }}
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('tpData').textContent);
+var $=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var pad=function(n){return(n<10?'0':'')+n};
+var day=function(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])};
+var now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+var iso=today.getFullYear()+'-'+pad(today.getMonth()+1)+'-'+pad(today.getDate());
+var fmt=function(d){return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})};
+
+/* Where am I in the plan */
+var first=day(D.weeks[0].start),pre=today<first;
+var phase=D.phases[0];
+D.phases.forEach(function(p){if(day(p.start)<=today&&(!p.end||today<=day(p.end)))phase=p});
+var wk=null;D.weeks.forEach(function(w){if(day(w.start)<=today)wk=w});
+if(pre)wk=D.weeks[0];
+if(phase.key==='after')wk=null;
+var line=document.getElementById('tpPhase');
+if(pre)line.innerHTML='Starts '+fmt(first)+'. Week 1 is <b>'+phase.name+'</b>: '+phase.text;
+else if(!wk)line.innerHTML='<b>'+phase.name+'</b>. '+phase.text;
+else line.innerHTML='Week '+wk.n+' of '+D.weeks.length+' · <b>'+phase.name+'</b>'+(phase.end?' until '+fmt(day(phase.end)):'');
+
+/* Ticks: kept for today only, in this browser */
+var K='tp-ticks-v1',T={date:iso,on:{}};
+try{var s=JSON.parse(localStorage.getItem(K));if(s&&s.date===iso)T=s}catch(e){}
+var save=function(){try{localStorage.setItem(K,JSON.stringify(T))}catch(e){}};
+
+function count(sec){
+  var all=$('.tp-set',sec),on=all.filter(function(b){return b.getAttribute('aria-pressed')==='true'});
+  var c=sec.querySelector('[data-count]');if(c)c.textContent=all.length?on.length+' / '+all.length+(all.length>1?' sets':''):'';
+  $('.tp-ex',sec).forEach(function(ex){var b=$('.tp-set',ex);ex.classList.toggle('is-done',b.length&&b.every(function(x){return x.getAttribute('aria-pressed')==='true'}))});
+}
+function bindSet(btn,id,sec,rest){
+  btn.setAttribute('aria-pressed',T.on[id]?'true':'false');
+  btn.addEventListener('click',function(){
+    var on=btn.getAttribute('aria-pressed')!=='true';
+    btn.setAttribute('aria-pressed',on?'true':'false');
+    if(on)T.on[id]=1;else delete T.on[id];
+    save();count(sec);
+    if(on&&rest)timer.start(rest);
+  });
+}
+
+/* Build each day for the current phase */
+$('.tp-day').forEach(function(sec){
+  var note=sec.querySelector('[data-note]'),notes=[];
+  var dk=sec.dataset.day,type=sec.dataset.type;
+  if(type==='lift'){
+    var off=(phase.skip||[]).indexOf(sec.dataset.session)>=0;
+    if(off)notes.push(phase.name+': no '+sec.querySelector('h2').textContent+' this week. Rest or an easy walk.');
+    else if(phase.sets)notes.push(phase.text);
+    else if(wk&&wk.sets)notes.push('Down week: '+wk.sets+' sets of everything, same weights.');
+    $('.tp-ex',sec).forEach(function(ex){
+      var cap=phase.sets||(wk&&wk.sets);var n=+ex.dataset.sets;if(cap)n=Math.min(n,cap);
+      ex.querySelector('[data-dose]').textContent=n+' x '+ex.dataset.reps;
+      var flag=ex.querySelector('[data-flag]'),legs=ex.hasAttribute('data-legs');
+      if(legs&&phase.hold_legs)flag.innerHTML='<span class="pill pill-amber">Hold weight</span>';
+      if(legs&&phase.light_legs_after_mon&&dk!=='mon')flag.innerHTML='<span class="pill pill-amber">Light</span>';
+      if(off){ex.classList.add('is-off');return}
+      var box=ex.querySelector('[data-sets-box]');
+      for(var i=1;i<=n;i++){
+        var b=document.createElement('button');b.type='button';b.className='tp-set';b.textContent='Set '+i;
+        b.setAttribute('aria-label',ex.querySelector('.tp-ex-name').textContent+', set '+i+' done');
+        box.appendChild(b);bindSet(b,dk+':'+ex.dataset.id+':'+i,sec,+ex.dataset.rest);
+      }
+    });
+  } else if(type==='run'){
+    var long=sec.dataset.run==='long',txt=sec.querySelector('[data-run-text]'),sub=sec.querySelector('[data-run-sub]');
+    if(wk){
+      txt.textContent=long?wk.long:wk.short;
+      sub.textContent=(pre?'From '+fmt(first)+' · ':'')+'Week '+wk.n+(wk.tag?' · '+wk.tag:'')+' · 1/2 means 1 min run, 2 min walk.';
+      if(wk.n===1&&dk==='tue')notes.push('No Tuesday run in week 1: the plan starts on Wednesday.');
+    } else {txt.textContent='Easy, by feel';sub.textContent='The 10K is done. Reassess before planning the next block.'}
+    bindSet(sec.querySelector('[data-run-done]'),dk+':run',sec,0);
+  }
+  if(notes.length&&note){note.textContent=notes.join(' ');note.hidden=false}
+  count(sec);
+});
+
+/* Days */
+var days=$('.tp-day-btn');
+function show(k){
+  days.forEach(function(b){b.setAttribute('aria-selected',b.dataset.day===k?'true':'false');b.tabIndex=b.dataset.day===k?0:-1});
+  $('.tp-day').forEach(function(s){s.hidden=s.dataset.day!==k});
+  try{history.replaceState(null,'','#'+k)}catch(e){}
+}
+var tk=D.week[(today.getDay()+6)%7].key;
+document.getElementById('tab-'+tk).classList.add('is-today');
+days.forEach(function(b,i){
+  b.addEventListener('click',function(){show(b.dataset.day);window.scrollTo({top:0})});
+  b.addEventListener('keydown',function(e){
+    var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:-1;if(j<0&&e.key!=='ArrowLeft')return;
+    j=(j+days.length)%days.length;days[j].focus();show(days[j].dataset.day);e.preventDefault();
+  });
+});
+var h=location.hash.slice(1);show(document.getElementById('day-'+h)?h:tk);
+
+document.getElementById('tpReset').addEventListener('click',function(){
+  T={date:iso,on:{}};save();
+  $('.tp-set').forEach(function(b){b.setAttribute('aria-pressed','false')});
+  $('.tp-day').forEach(count);
+});
+
+/* Rest timer */
+var el=document.getElementById('tpTimer'),val=document.getElementById('tpTimerVal'),bar=document.getElementById('tpTimerBar'),lbl=document.getElementById('tpTimerLbl'),live=document.getElementById('tpTimerLive');
+var ac=null;
+function beep(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();[0,.25].forEach(function(t){var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.2,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+.2);o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.2)})}catch(e){}}
+var timer={end:0,total:0,id:null,
+  start:function(sec){
+    try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}
+    this.total=sec;this.end=Date.now()+sec*1000;el.classList.add('is-on');el.classList.remove('is-up');el.setAttribute('aria-hidden','false');lbl.textContent='Rest';
+    clearInterval(this.id);this.id=setInterval(this.tick.bind(this),250);this.tick();
+  },
+  add:function(s){if(!this.end)return;this.end+=s*1000;this.total+=s;el.classList.remove('is-up');lbl.textContent='Rest';if(!this.id)this.id=setInterval(this.tick.bind(this),250);this.tick()},
+  stop:function(){clearInterval(this.id);this.id=null;this.end=0;el.classList.remove('is-on','is-up');el.setAttribute('aria-hidden','true')},
+  tick:function(){
+    var left=Math.max(0,Math.ceil((this.end-Date.now())/1000));
+    val.textContent=Math.floor(left/60)+':'+pad(left%60);
+    bar.style.transform='scaleX('+(this.total?left/this.total:0)+')';
+    if(left===0){clearInterval(this.id);this.id=null;el.classList.add('is-up');lbl.textContent='Rest done';val.textContent='Go';live.textContent='Rest done. Next set.';
+      if(navigator.vibrate)navigator.vibrate([200,100,200]);beep();}
+  }};
+document.getElementById('tpTimerStop').addEventListener('click',function(){timer.stop()});
+document.getElementById('tpTimerAdd').addEventListener('click',function(){timer.add(15)});
+
+/* Keep the screen on while training */
+var wb=document.getElementById('tpWake'),lock=null;
+if('wakeLock' in navigator){
+  wb.hidden=false;
+  var req=function(){return navigator.wakeLock.request('screen').then(function(l){lock=l;wb.setAttribute('aria-pressed','true');l.addEventListener('release',function(){if(lock===l){wb.setAttribute('aria-pressed','false')}})}).catch(function(){})};
+  wb.addEventListener('click',function(){if(lock){var l=lock;lock=null;l.release();wb.setAttribute('aria-pressed','false')}else req()});
+  document.addEventListener('visibilitychange',function(){if(lock&&document.visibilityState==='visible')req()});
+}
+})();
+</script>
+{{ end }}

@@ -1,0 +1,187 @@
+{{ define "main" }}
+{{ $d := hugo.Data.training }}
+{{ $g := $d.goals }}
+<div class="tp">
+<div class="page-header">
+  <div class="page-header-inner">
+    <a href="{{ "/plan/" | relURL }}" class="back-link">&larr; Plan</a>
+    <h1>Goals</h1>
+    <div class="hero-stats" style="margin-top:24px">
+      <div class="hstat"><div class="hstat-val" id="stDays">-</div><div class="hstat-lbl">Days to the 10K</div></div>
+      <div class="hstat"><div class="hstat-val" id="stWeek">-</div><div class="hstat-lbl">This week</div></div>
+      <div class="hstat"><div class="hstat-val" id="stPhase">-</div><div class="hstat-lbl">Phase</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="container" style="padding-bottom:80px">
+
+  <div class="sec-label">The race</div>
+  <div class="tp-race">
+    <h2>{{ $g.race.title }}</h2>
+    <div class="when">{{ $g.race.when }}</div>
+    <ul>{{ range $g.race.lines }}<li>{{ . }}</li>{{ end }}</ul>
+    <p class="note">{{ $g.race.note }}</p>
+  </div>
+  <div class="tp-aims">
+    <div><h3>{{ $g.strength.title }}</h3><p>{{ $g.strength.text }}</p></div>
+    <div><h3>{{ $g.body.title }}</h3><p>{{ $g.body.text }} Targets are on <a class="inline" href="{{ "/plan/diet/" | relURL }}">Diet</a>, measurements on <a class="inline" href="{{ "/stats/" | relURL }}">Stats</a>.</p></div>
+  </div>
+
+  <div class="sec-label">Lifts to rebuild</div>
+  <div class="tp-table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Lift</th><th>Restart at</th><th>Best logged (the target)</th></tr></thead>
+      <tbody>
+        {{ range $g.lifts }}<tr><td>{{ .name }}</td><td class="num">{{ .restart }}</td><td class="num best">{{ .best }}</td></tr>{{ end }}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-label">Skills</div>
+  <div>
+    {{ range $g.skills }}
+    <div class="tp-skill">
+      <h3>{{ .name }}</h3>
+      <div><div class="fromto">{{ .now }} to <b>{{ .target }}</b></div><p class="path">{{ .path }}</p></div>
+    </div>
+    {{ end }}
+  </div>
+
+  <div class="sec-label">Timeline</div>
+  {{ range $d.phases }}
+  {{ $p := . }}
+  {{ if ne .key "after" }}
+  <div class="tp-phase-head"><h3>{{ .name }}</h3><span>Weeks {{ .weeks }} · {{ (time.AsTime .start).Format "2 Jan" }} to {{ (time.AsTime .end).Format "2 Jan" }}</span></div>
+  <p class="muted" style="margin:0 0 10px">{{ .text }}</p>
+  <div class="tp-wk hd"><div>Week</div><div>Tue + Thu</div><div>Sunday</div><div></div><div></div></div>
+  {{ range $d.weeks }}
+  {{ if and (ge .start $p.start) (le .start $p.end) }}
+  <div class="tp-wk" data-start="{{ .start }}" data-n="{{ .n }}">
+    <div class="id"><b>Wk {{ .n }}</b><span>{{ (time.AsTime .start).Format "Mon 2 Jan" }}</span></div>
+    <div class="cell" data-l="Tue + Thu">{{ .short }}</div>
+    <div class="cell" data-l="Sunday">{{ .long }}</div>
+    <div class="cell">{{ with .tag }}<span class="pill {{ if eq . "Race" }}pill-red{{ else }}pill-ghost{{ end }}">{{ . }}</span>{{ end }}</div>
+    <input type="checkbox" aria-label="Week {{ .n }} done" data-id="{{ .start }}">
+  </div>
+  {{ end }}
+  {{ end }}
+  {{ else }}
+  <div class="tp-phase-head"><h3>{{ .name }}</h3><span>From {{ (time.AsTime .start).Format "2 Jan" }}</span></div>
+  <p class="muted" style="margin:0">{{ .text }}</p>
+  {{ end }}
+  {{ end }}
+  <p class="muted" style="margin-top:16px;font-size:14px">1/2 means 1 min run, 2 min walk, repeated. Missed a week? I repeat the previous one. Each day's session is on <a class="inline" href="{{ "/plan/exercise/" | relURL }}">Exercise</a>.</p>
+
+  <div class="sec-label">After the 10K</div>
+  <div>
+    {{ range $g.next }}
+    <div class="tp-skill"><h3>{{ .name }}</h3><p class="path" style="margin:0">{{ .text }}</p></div>
+    {{ end }}
+  </div>
+
+  <div class="sec-label">Progress</div>
+  <div class="filter-bar" role="tablist">
+    <button type="button" class="filter-btn active" data-tab="activities">Activities</button>
+    <button type="button" class="filter-btn" data-tab="steps">Steps</button>
+    <button type="button" class="filter-btn" data-tab="baseline">Baseline</button>
+  </div>
+
+  <div class="tp-panel" id="tab-activities">
+    {{ $acts := sort (hugo.Data.activities | default slice) "date" "desc" }}
+    {{ if $acts }}
+    {{ $km := 0.0 }}{{ range $acts }}{{ $km = add $km .distance_km }}{{ end }}
+    <p class="muted">{{ len $acts }} logged, {{ printf "%.1f" $km }} km total. Synced from Garmin.</p>
+    <div class="tp-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Date</th><th>Type</th><th>Distance</th><th>Time</th></tr></thead>
+        <tbody>
+        {{ range $acts }}<tr><td>{{ (time.AsTime .date).Format "Mon 2 Jan" }}</td><td>{{ .type }}</td><td class="num">{{ printf "%.2f" .distance_km }} km</td><td class="num">{{ .moving_time }}</td></tr>{{ end }}
+        </tbody>
+      </table>
+    </div>
+    {{ else }}
+    <p class="muted">No activities yet. Run <code>make sync-activities</code> after a Garmin sync.</p>
+    {{ end }}
+  </div>
+
+  <div class="tp-panel" id="tab-steps" hidden>
+    {{ $steps := hugo.Data.steps | default dict }}
+    {{ if $steps }}
+    {{ $days := slice }}{{ range $k, $v := $steps }}{{ $days = $days | append (dict "date" $k "steps" $v) }}{{ end }}
+    {{ $days = sort $days "date" "desc" }}
+    {{ $recent := first 14 $days }}
+    {{ $max := 1 }}{{ range $recent }}{{ if gt .steps $max }}{{ $max = .steps }}{{ end }}{{ end }}
+    {{ $wk := first 7 $days }}
+    {{ $sum := 0 }}{{ range $wk }}{{ $sum = add $sum .steps }}{{ end }}
+    <p class="muted">Last {{ len $wk }} logged days average {{ div $sum (len $wk) | lang.FormatNumber 0 }} steps.</p>
+    <div class="card"><div class="card-body tp-steps">
+      {{ range $recent }}
+      <div class="srow"><span class="sd">{{ (time.AsTime .date).Format "Mon 2 Jan" }}</span><span class="sb"><i style="width:{{ div (mul .steps 100) $max }}%"></i></span><span class="sn">{{ lang.FormatNumber 0 .steps }}</span></div>
+      {{ end }}
+    </div></div>
+    {{ else }}
+    <p class="muted">No steps logged yet. Add a line per day to <code>ath/data/steps.yaml</code>.</p>
+    {{ end }}
+  </div>
+
+  <div class="tp-panel" id="tab-baseline" hidden>
+    <p class="muted">Day one, {{ $d.baseline.date }}. Source: {{ $d.baseline.source }}.</p>
+    <div class="grid-2">
+      {{ range $d.baseline.blocks }}
+      <div class="card"><div class="card-body">
+        <div class="card-title">{{ .title }}</div>
+        <div class="tp-stats">{{ range .stats }}<div><b>{{ index . 0 }}</b><span>{{ index . 1 }}</span></div>{{ end }}</div>
+        <p class="muted" style="margin:0;font-size:14px">{{ .text }}</p>
+      </div></div>
+      {{ end }}
+    </div>
+    <div class="callout"><p><strong>Lesson:</strong> {{ $d.baseline.lesson }}</p></div>
+  </div>
+
+  <div class="callout" style="margin-top:48px"><p>Why I'm doing this and where I'm starting from: <a class="inline" href="{{ "/fitness/2026/strength-restart-program-dec-2026-to-feb-2027/" | relURL }}">Strength Restart Program</a>.</p></div>
+
+</div>
+</div>
+<script type="application/json" id="tpData">{{ dict "race" $d.race_date "phases" $d.phases "weeks" $d.weeks | jsonify | safeJS }}</script>
+{{ end }}
+
+{{ define "scripts" }}
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('tpData').textContent);
+var $=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var day=function(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])};
+var n=new Date(),today=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+
+// Progress tabs
+function tab(id){
+  $('.tp-panel').forEach(function(p){p.hidden=p.id!=='tab-'+id});
+  $('[data-tab]').forEach(function(b){b.classList.toggle('active',b.dataset.tab===id)});
+}
+$('[data-tab]').forEach(function(b){b.addEventListener('click',function(){tab(b.dataset.tab)})});
+
+// Countdown, week, phase
+var left=Math.round((day(D.race)-today)/864e5);
+document.getElementById('stDays').textContent=left>=0?left:'Done';
+var rows=$('.tp-wk[data-n]'),cur=null;
+rows.forEach(function(r){if(day(r.dataset.start)<=today)cur=r});
+var after=left<0;
+document.getElementById('stWeek').textContent=after?'-':cur?cur.dataset.n+' / '+rows.length:'Not started';
+if(cur&&!after)cur.classList.add('now');
+var ph='-';D.phases.forEach(function(p){if(day(p.start)<=today&&(!p.end||today<=day(p.end)))ph=p.name});
+document.getElementById('stPhase').textContent=ph;
+
+// Week done ticks (this browser only)
+var K='tp-weeks-done-v1',done={};
+try{done=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+var boxes=$('.tp-wk input[data-id]');
+function apply(){boxes.forEach(function(b){b.checked=!!done[b.dataset.id];b.closest('.tp-wk').classList.toggle('is-done',b.checked)})}
+boxes.forEach(function(b){b.addEventListener('change',function(){
+  if(b.checked)done[b.dataset.id]=1;else delete done[b.dataset.id];
+  apply();try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}
+})});
+apply();
+})();
+</script>
+{{ end }}

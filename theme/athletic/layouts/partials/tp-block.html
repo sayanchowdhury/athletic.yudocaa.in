@@ -1,0 +1,10 @@
+{{/* A collapsible list of mobility moves. Context: dict name, time, moves, kind (mob|run), open, note. */}}
+<details class="tp-block"{{ if .open }} open{{ end }}>
+  <summary><span class="tp-dot {{ .kind | default "mob" }}"></span><span class="tp-block-name">{{ .name }}</span><span class="tp-block-time">{{ .time }}</span></summary>
+  <div class="tp-block-body">
+    {{ with .note }}<p class="tp-block-note">{{ . }}</p>{{ end }}
+    {{ range .moves }}
+    <div class="tp-move"><span class="n">{{ .name }}</span><span class="d">{{ .dose }}</span>{{ with .cue }}<span class="c">{{ . }}</span>{{ end }}</div>
+    {{ end }}
+  </div>
+</details>
