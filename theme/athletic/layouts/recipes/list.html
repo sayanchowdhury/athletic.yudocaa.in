@@ -5,7 +5,7 @@
     <div class="hero-eyebrow">// recipe library</div>
     <h1>Fuel<br><span style="color:var(--acid)">Library</span></h1>
     <p style="margin-top:16px;max-width:480px">
-      {{ len .Site.Data.recipes }} recipes · all YAML-controlled · dinner, lunch, snacks, breakfast
+      {{ len hugo.Data.recipes }} recipes · all YAML-controlled · dinner, lunch, snacks, breakfast
     </p>
   </div>
 </div>
@@ -41,7 +41,7 @@
   </div>
 
   <div class="grid-3" id="recipe-grid">
-    {{ range $name, $r := .Site.Data.recipes }}
+    {{ range $name, $r := hugo.Data.recipes }}
     <a href="/recipes/{{ $r.slug }}/" class="card recipe-card" data-cat="{{ $r.category }}"
        data-cal="{{ $r.calories }}" data-protein="{{ $r.macros.protein }}" data-carbs="{{ $r.macros.carbs }}" data-fat="{{ $r.macros.fat }}"
        data-title="{{ $r.title }}" data-slug="{{ $r.slug }}" data-desc="{{ $r.description }}"

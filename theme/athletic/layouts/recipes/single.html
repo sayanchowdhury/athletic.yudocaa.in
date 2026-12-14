@@ -3,7 +3,7 @@
 {{/* Match slug to recipe data */}}
 {{ $slug := .File.ContentBaseName }}
 {{ $recipe := false }}
-{{ range $name, $r := .Site.Data.recipes }}
+{{ range $name, $r := hugo.Data.recipes }}
   {{ if eq $r.slug $slug }}{{ $recipe = $r }}{{ end }}
 {{ end }}
 
@@ -165,7 +165,7 @@
 {{ define "scripts" }}
 {{ $slug := .File.ContentBaseName }}
 {{ $recipe := false }}
-{{ range $name, $r := .Site.Data.recipes }}
+{{ range $name, $r := hugo.Data.recipes }}
   {{ if eq $r.slug $slug }}{{ $recipe = $r }}{{ end }}
 {{ end }}
 {{ if $recipe }}

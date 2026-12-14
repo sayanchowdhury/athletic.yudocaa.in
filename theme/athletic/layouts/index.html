@@ -1,8 +1,8 @@
 {{ define "main" }}
 
 {{/* Collect data */}}
-{{ $stats := .Site.Data.stats }}
-{{ $recipes := .Site.Data.recipes }}
+{{ $stats := hugo.Data.stats }}
+{{ $recipes := hugo.Data.recipes }}
 
 <!-- HERO -->
 <section class="hero">
@@ -112,7 +112,7 @@
 </script>
 
 <!-- QUICK STATS -->
-{{ with .Site.Data.stats }}
+{{ with hugo.Data.stats }}
 <section style="padding:48px 0">
   <div class="container">
     <div class="sec-label">Body stats</div>
@@ -158,7 +158,7 @@
     </div>
     <div class="grid-3">
       {{ $count := 0 }}
-      {{ range $name, $r := .Site.Data.recipes }}
+      {{ range $name, $r := hugo.Data.recipes }}
         {{ if lt $count 3 }}
         <a href="/recipes/{{ $r.slug }}/" class="card recipe-card" data-cat="{{ $r.category }}" style="text-decoration:none">
           <div class="recipe-cat-bar"></div>

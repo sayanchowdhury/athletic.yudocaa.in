@@ -1,5 +1,5 @@
 baseURL = "https://athletic.yudocaa.in/"
-languageCode = "en-in"
+locale = "en-in"
 title = "ATH·LOG"
 theme = "athletic"
 
